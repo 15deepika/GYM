@@ -6,6 +6,7 @@ $old = [
     'name' => '',
     'email' => '',
     'phone' => '',
+    'interest' => '',
     'message' => '',
 ];
 
@@ -14,6 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'name' => trim($_POST['name'] ?? ''),
         'email' => trim($_POST['email'] ?? ''),
         'phone' => trim($_POST['phone'] ?? ''),
+        'interest' => trim($_POST['interest'] ?? ''),
         'message' => trim($_POST['message'] ?? ''),
     ];
 
@@ -35,6 +37,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors['phone'] = 'Enter a valid phone number.';
     }
 
+    if ($old['interest'] === '') {
+        $errors['interest'] = 'Enquiry type is required.';
+    } elseif (mb_strlen($old['interest']) < 2 || mb_strlen($old['interest']) > 120) {
+        $errors['interest'] = 'Enquiry type must be between 2 and 120 characters.';
+    }
+
     if ($old['message'] === '') {
         $errors['message'] = 'Message is required.';
     } elseif (mb_strlen($old['message']) < 10 || mb_strlen($old['message']) > 1000) {
@@ -45,7 +53,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             $stmt = db()->prepare('INSERT INTO enquiries(name,email,phone,message,status) VALUES(?,?,?,?,?)');
             $status = 'New';
-            $stmt->bind_param('sssss', $old['name'], $old['email'], $old['phone'], $old['message'], $status);
+            $fullMessage = 'Enquiry Type: ' . $old['interest'] . "\n\n" . $old['message'];
+            $stmt->bind_param('sssss', $old['name'], $old['email'], $old['phone'], $fullMessage, $status);
             $stmt->execute();
             flash('Thank you. Our team will contact you soon.');
             redirect('index.php#contact');
@@ -279,7 +288,10 @@ $testimonials = db()->query('SELECT * FROM testimonials ORDER BY id')->fetch_all
               <input class="form-control <?= isset($errors['phone']) ? 'is-invalid' : '' ?>" name="phone" placeholder="Phone" value="<?= e($old['phone']) ?>" required>
               <?php if (isset($errors['phone'])): ?><div class="invalid-feedback"><?= e($errors['phone']) ?></div><?php endif; ?>
             </div>
-            <div class="col-md-6"><input class="form-control" value="Membership enquiry" disabled></div>
+            <div class="col-md-6">
+              <input class="form-control enquiry-input <?= isset($errors['interest']) ? 'is-invalid' : '' ?>" name="interest" placeholder="Membership enquiry / plan name" value="<?= e($old['interest']) ?>" required>
+              <?php if (isset($errors['interest'])): ?><div class="invalid-feedback"><?= e($errors['interest']) ?></div><?php endif; ?>
+            </div>
             <div class="col-12">
               <textarea class="form-control <?= isset($errors['message']) ? 'is-invalid' : '' ?>" name="message" rows="4" placeholder="Your message" required><?= e($old['message']) ?></textarea>
               <?php if (isset($errors['message'])): ?><div class="invalid-feedback"><?= e($errors['message']) ?></div><?php endif; ?>

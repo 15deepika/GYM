@@ -509,7 +509,17 @@ a {
 }
 
 .contact-form {
-  padding: 1.5rem;
+  padding: 2rem;
+}
+
+.contact-form .form-control {
+  min-height: 54px;
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+}
+
+.contact-form textarea.form-control {
+  min-height: 150px;
 }
 
 .form-control,
