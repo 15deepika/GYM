@@ -1,0 +1,12 @@
+{
+  "name": "local/gym-fitness",
+  "description": "PHP Bootstrap AngularJS MySQL gym fitness management project with admin panel.",
+  "type": "project",
+  "license": "proprietary",
+  "require": {
+    "php": ">=7.4"
+  },
+  "scripts": {
+    "serve": "php -S localhost:8000"
+  }
+}

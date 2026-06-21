@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html ng-app='gymApp'>
+<head>
+<title>Gym Fitness</title>
+<link rel='stylesheet' href='../assets/style.css'>
+<script src='https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js'></script>
+<script src='app.js'></script>
+</head>
+<body ng-controller='gymCtrl'>
+<h1>Zym Fitness Members</h1>
+<table>
+<tr><th>Name</th><th>Plan</th><th>Status</th></tr>
+<tr ng-repeat='m in members'>
+<td>{{m.name}}</td><td>{{m.plan}}</td><td>{{m.status}}</td>
+</tr>
+</table>
+<p><a href='../index.php'>Open complete website</a></p>
+</body>
+</html>
